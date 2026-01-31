@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glazzy Studios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <header class="main-header glass">
+        <div class="logo">
+            <img src="logo.png" alt="logo" class="mascot-img">
+            <span>Моя <span class="outline-text">Студия</span></span>
+        </div>
+        <nav class="filter-nav">
+            <button class="filter-btn active" onclick="filterSelection('all')">Все</button>
+            <button class="filter-btn" onclick="filterSelection('project')">Проекты</button>
+            <button class="filter-btn" onclick="filterSelection('news')">Новости</button>
+            <button class="filter-btn" onclick="filterSelection('skills')">Навыки</button>
+            <button class="filter-btn" onclick="filterSelection('hobby')">Хобби</button>
+        </nav>
+    </header>
+
+    <section id="heroSection">
+        <div class="about-grid">
+            <article class="info-card glass" style="--card-clr: #0077ff;">
+                <div class="info-card-glow"></div>
+                <div class="info-content">
+                    <span class="badge">О себе</span>
+                    <h1>Приветствую! Меня зовут <span class="outline-text">Ростислав</span></h1>
+                    <p>И немного о себе: Я создаю ренедеры локаций и иногда персонажей в роблокс студио, и билжу локации там. Также изучаю язык Python, html, c++, lua, люблю рисовать концепт арты персонажей, предметов. Щас пытаюсь рисовать концепт арты локаций потому что в будущем это сыграет особую роль.(Важно!: Сайт будет менятся по структуре каждые обновления по любому потому что это можно считать за ОБТ- открытый бета тест)</p>
+                </div>
+                <img src="character.png" class="card-character" alt="Character">
+            </article>
+
+            <article class="info-card glass" style="--card-clr: #24A1DE;">
+                <div class="info-card-glow"></div>
+                <div class="info-content" style="z-index: 10; position: relative;">
+                    <span class="badge">Связь</span>
+                    <h2>Следуй моим новостям в <span class="outline-text">Telegram!</span></h2>
+                    <a href="https://t.me/ТВОЙ_НИК" target="_blank" class="tg-btn">Перейти в тгк(тгк ещё в разработке)</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="carousel-section">
+            <h2 class="carousel-title">Галерея <span class="outline-text">Последних Рендеров</span></h2>
+            <div class="carousel-container glass">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="slide"><img src="img/1.png" alt="1"></div>
+                    <div class="slide"><img src="img/2.png" alt="2"></div>
+                    <div class="slide"><img src="img/3.png" alt="3"></div>
+                </div>
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+            </div>
+            
+            <article class="info-card glass bottom-banner" style="--card-clr: #ff4400; margin-top: 30px; height: 180px;">
+                <div class="info-card-glow"></div>
+                <div class="info-content">
+                    <span class="badge">Инфо</span>
+                    <h2>Представление <span class="outline-text">Главного маскота</span></h2>
+                    <p>Главным маскотом является Ханги возможно он будет появлятся в проектах но это ещё не обдуманно. Но зато он будет сопровождать вас на сайте</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <main class="container" id="mainContainer"></main>
+
+    <div id="fullPostView" class="full-post-overlay">
+        <div class="full-post-content glass">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <button onclick="closeFullPost()" class="filter-btn active">← Назад</button>
+                <button onclick="deletePost()" class="del-btn">Удалить</button>
+            </div>
+            <img id="fullPostImg" src="" class="full-img" alt="Post image">
+            <h1 id="fullPostTitle"></h1>
+            <p id="fullPostDesc" style="margin: 20px 0; line-height: 1.6;"></p>
+            <div class="rating-bar" style="margin-bottom: 20px;">
+                <button onclick="rate(1)">👍 <span id="likeCount">0</span></button>
+                <button onclick="rate(-1)">👎 <span id="dislikeCount">0</span></button>
+            </div>
+            <div class="comments-section">
+                <h3>Комментарии</h3>
+                <div id="commentsList" style="margin: 15px 0;"></div>
+                <div class="comm-box">
+                    <input type="text" id="commInput" placeholder="Напиши что-нибудь...">
+                    <button onclick="addComment()">></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab-add" onclick="toggleModal()">+</button>
+
+    <div id="postModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="toggleModal()">&times;</span>
+            <h2>Новый пост</h2>
+            <input type="text" id="postTitle" placeholder="Заголовок">
+            <input type="text" id="postImg" placeholder="Ссылка на скриншот">
+            <textarea id="postDesc" placeholder="Описание проекта"></textarea>
+            <div style="display:flex; gap:10px;">
+                <select id="postType" style="flex:1;">
+                    <option value="project">Проект</option>
+                    <option value="news">Новость</option>
+                    <option value="skills">Навыки</option>
+                    <option value="hobby">Хобби</option>
+                </select>
+                <input type="color" id="postColor" value="#0077ff">
+            </div>
+            <button class="save-btn" onclick="addNewPost()">Опубликовать</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
